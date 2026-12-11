@@ -50,9 +50,10 @@ IG_PREV = '''  <div class="fbox on" id="igbox">
   </div>
   <p class="fnote">Nesta prévia o bloco é uma foto de exemplo. Na página publicada entram os 6 posts mais recentes, ao vivo.</p>'''
 
-# cupom da bio: deixe None enquanto o cupom não existir na Loja Integrada (em 11/12/2026 o INSTA5 dava "Cupom não encontrado").
-# Quando existir: CUPOM = {"codigo": "INSTA5", "titulo": "5% off com o cupom", "regra": "Digite na sacola do site"}
-CUPOM = None
+# cupom da bio: o INSTA5 foi criado na Loja Integrada em 11/12/2026 (5%, todos os produtos, 1 uso por cliente,
+# sem validade, não acumulativo: com ele a sacola deixa de oferecer o desconto do Pix). O texto de "regra" tem de
+# dizer o que o cupom faz de verdade; se mudar o cupom no painel, mude aqui. Para tirar o bloco: CUPOM = None
+CUPOM = {"codigo": "INSTA5", "titulo": "5% off com o cupom", "regra": "1 uso por cliente · não soma com Pix e promoções"}
 if CUPOM:
     CUPOM_HTML = ('<div class="cup"><p>' + CUPOM["titulo"] + ' <b>' + CUPOM["codigo"] + '</b><small>' + CUPOM["regra"] + '</small></p>'
                   '<button type="button" id="cupb" data-c="' + CUPOM["codigo"] + '" aria-label="Copiar o cupom ' + CUPOM["codigo"] + '">Copiar</button></div>\n')
